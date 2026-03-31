@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-tactical-bg: var(--bg-color, #0A0A0C);
+  --color-tactical-panel: var(--panel-color, rgba(16, 16, 20, 0.6));
+  --color-tactical-cyan: var(--accent-primary, #00F2FF);
+  --color-tactical-purple: var(--accent-secondary, #8B5CF6);
+  --color-tactical-emerald: var(--accent-tertiary, #10B981);
+  --color-tactical-amber: var(--accent-quaternary, #F59E0B);
+  --color-tactical-text: var(--text-main, #F4F4F5);
+  --color-tactical-muted: var(--text-muted, #71717A);
+
+  /* Typography Design Rules */
+  --text-large: 26px;
+  --text-small: 19px;
+  --text-content: 15px;
+  --text-sentence: 12.5px;
+}
+
+:root {
+  /* Default Dark (Tactical) */
+  --bg-color: #0A0A0C;
+  --panel-color: rgba(16, 16, 20, 0.85);
+  --accent-primary: #00F2FF;
+  --accent-secondary: #8B5CF6;
+  --accent-tertiary: #10B981;
+  --accent-quaternary: #F59E0B;
+  --text-main: #FFFFFF;
+  --text-muted: #A1A1AA;
+  --grid-color: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='light'] {
+  --bg-color: #F8FAFC;
+  --panel-color: rgba(255, 255, 255, 0.95);
+  --accent-primary: #2563EB;
+  --accent-secondary: #7C3AED;
+  --accent-tertiary: #059669;
+  --accent-quaternary: #D97706;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --grid-color: rgba(0, 0, 0, 0.05);
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='gothic'] {
+  --bg-color: #050505;
+  --panel-color: rgba(15, 10, 10, 0.9);
+  --accent-primary: #DC2626; /* Vibrant Red */
+  --accent-secondary: #D97706; /* Gold */
+  --accent-tertiary: #7F1D1D;
+  --accent-quaternary: #92400E;
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --grid-color: rgba(220, 38, 38, 0.05);
+  --border-color: rgba(220, 38, 38, 0.2);
+}
+
+[data-theme='modern'] {
+  --bg-color: #0F172A;
+  --panel-color: rgba(30, 41, 59, 0.85);
+  --accent-primary: #38BDF8;
+  --accent-secondary: #818CF8;
+  --accent-tertiary: #34D399;
+  --accent-quaternary: #FBBF24;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --grid-color: rgba(56, 189, 248, 0.05);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='japonism'] {
+  --bg-color: #0D0D0F; /* Deep Sumi Black */
+  --panel-color: rgba(18, 18, 22, 0.96); /* High opacity for legibility */
+  --accent-primary: #BC002D; /* Nisshoki Red */
+  --accent-secondary: #D4AF37; /* Traditional Gold */
+  --accent-tertiary: #004731; /* Deep Pine */
+  --accent-quaternary: #6B3E26; /* Chestnut */
+  --text-main: #FDFCF0; /* Washi White */
+  --text-muted: #8E8E93;
+  --grid-color: rgba(212, 175, 55, 0.1); /* Subtle Gold Grid */
+  --border-color: rgba(212, 175, 55, 0.25);
+  --bg-image: url("https://www.transparenttextures.com/patterns/seigaiha.png");
+}
+
+@layer base {
+  body {
+    @apply bg-tactical-bg antialiased selection:bg-tactical-cyan selection:text-black;
+    color: var(--text-main);
+    background-color: var(--bg-color);
+    background-image: 
+      radial-gradient(circle at 50% 0%, var(--accent-primary, rgba(0, 242, 255, 0.05)) 0%, transparent 50%),
+      var(--bg-image, none),
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 100% 100%, 400px 400px, 40px 40px, 40px 40px;
+    background-blend-mode: normal, overlay, normal, normal;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .tactical-border {
+    @apply relative;
+    border: 1px solid var(--border-color);
+  }
+  
+  .tactical-border::before,
+  .tactical-border::after {
+    content: '';
+    @apply absolute w-2 h-2 border-tactical-cyan opacity-50;
+  }
+  
+  .tactical-border::before {
+    @apply top-[-1px] left-[-1px] border-t border-l;
+  }
+  
+  .tactical-border::after {
+    @apply bottom-[-1px] right-[-1px] border-b border-r;
+  }
+
+  .glass-panel {
+    @apply bg-tactical-panel backdrop-blur-xl relative;
+    border: 1px solid var(--border-color);
+  }
+
+  .glass-panel::before,
+  .glass-panel::after {
+    content: '';
+    @apply absolute w-2 h-2 border-tactical-cyan opacity-50;
+  }
+  
+  .glass-panel::before {
+    @apply top-[-1px] left-[-1px] border-t border-l;
+  }
+  
+  .glass-panel::after {
+    @apply bottom-[-1px] right-[-1px] border-b border-r;
+  }
+}
